@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareScore - Find & Rate Hospitals in Lagos</title>
+    <style id="theme-variables-style"></style>
+    <script>
+      (function() {
+        // Only Twilight Navy active for now
+        const themes = {
+          twilightNavy: { name: 'Twilight Navy', colors: { primary: '#1A237E', 'primary-dark': '#0F174D', secondary: '#C5CAE9', accent: '#3D5AFE', 'accent-hover': '#304FFE', background: '#e8eaf6', textPrimary: '#1a237e', textSecondary: '#303f9f', textShadow: 'rgba(26, 35, 126, 0.4)' } },
+        };
+        
+        let css = ':root {\n';
+        for (const colorName in themes.twilightNavy.colors) {
+          const cssVarName = colorName.replace(/([A-Z])/g, '-$1').toLowerCase();
+          css += `  --color-brand-${cssVarName}: ${themes.twilightNavy.colors[colorName]};\n`;
+        }
+        css += '}\n';
+        
+        document.getElementById('theme-variables-style').innerHTML = css;
+        document.documentElement.setAttribute('data-theme', 'twilightNavy');
+      })();
+    </script>
+    <script>
+      (function() {
+        const fonts = {
+          inter: "'Inter', sans-serif",
+        };
+        document.documentElement.setAttribute('data-font', 'inter');
+        
+        let css = ':root {\n';
+        css += `  --font-family-sans: ${fonts.inter};\n`;
+        css += '}\n';
+
+        const styleEl = document.createElement('style');
+        styleEl.id = "font-variables-style";
+        styleEl.innerHTML = css;
+        document.head.appendChild(styleEl);
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-primary': 'var(--color-brand-primary)',
+              'brand-primary-dark': 'var(--color-brand-primary-dark)',
+              'brand-secondary': 'var(--color-brand-secondary)',
+              'brand-accent': 'var(--color-brand-accent)',
+              'brand-accent-hover': 'var(--color-brand-accent-hover)',
+              'background': 'var(--color-brand-background)',
+              'text-primary': 'var(--color-brand-text-primary)',
+              'text-secondary': 'var(--color-brand-text-secondary)',
+            },
+            fontFamily: {
+              sans: ['var(--font-family-sans)', 'Roboto', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Inter:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      /* General Typography Enhancements */
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        letter-spacing: -0.025em; /* Add some breathing room */
+        transition: color 0.3s ease;
+      }
+      p, a, span, li {
+        line-height: 1.6; /* Improve readability */
+      }
+      
+      /* Sparkling Text Effect for all themes */
+      h1, h2, h3,
+      .font-extrabold,
+      .font-bold {
+        text-shadow: 0px 2px 4px var(--color-brand-text-shadow);
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

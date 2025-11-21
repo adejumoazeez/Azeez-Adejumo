@@ -1,0 +1,5 @@
+{
+  "name": "CareScore Health Rating Platform",
+  "description": "A responsive web platform for patients in Lagos, Nigeria to find and rate their hospital experiences, aiming to improve the national healthcare system. Includes a user-facing review system and an admin analytics dashboard.",
+  "requestFramePermissions": []
+}
